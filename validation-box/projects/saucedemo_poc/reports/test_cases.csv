@@ -1,0 +1,22 @@
+Title,Sections Hierarchy,Type,Priority,Preconditions,Steps,Expected Result
+Verify valid login with standard_user redirects to Inventory page,Authentication > Login,Functional,Critical,User is on https://www.saucedemo.com/,"1. Enter standard_user in Username field.
+2. Enter secret_sauce in Password field.
+3. Click Login button.","URL navigates to /inventory.html, Products header is visible, and product catalog cards are displayed."
+Verify locked_out_user login displays locked-out error alert,Authentication > Login,Negative,Critical,User is on https://www.saucedemo.com/,"1. Enter locked_out_user in Username field.
+2. Enter secret_sauce in Password field.
+3. Click Login button.","User remains on login page and alert displays: Epic sadface: Sorry, this user has been locked out."
+Verify empty login submission triggers required username validation,Authentication > Login,Boundary,High,User is on https://www.saucedemo.com/ with empty Username and Password fields,"1. Leave Username and Password blank.
+2. Click Login button.","User remains on login page and alert displays: Epic sadface: Username is required; clicking Dismiss error hides the alert."
+Verify Inventory page displays products and supports price sorting,Catalog > Inventory,Functional,High,User is logged in as standard_user on /inventory.html,"1. Verify Products heading and 6 inventory items are rendered.
+2. Select Price (low to high) in Sort products dropdown.","Items reorder in ascending price order starting with Sauce Labs Onesie ($7.99) and ending with Sauce Labs Fleece Jacket ($49.99)."
+Verify adding an item to cart updates button state and cart badge,Cart > Add to Cart,Functional,Critical,User is on /inventory.html with an empty cart,"1. Click Add to cart on Sauce Labs Backpack ($29.99).
+2. Observe the item button and header shopping cart badge.","Button label changes from Add to cart to Remove, cart badge shows 1, and Cart accessible name updates to Cart, 1 items."
+Verify Cart page displays added item details and supports removal,Cart > Cart Management,Functional,High,Sauce Labs Backpack has been added to cart,"1. Click Shopping Cart icon to navigate to /cart.html.
+2. Verify item quantity, name, and price.
+3. Click Remove on Sauce Labs Backpack.","Cart displays QTY 1, Sauce Labs Backpack, and $29.99; clicking Remove removes the line item and clears the cart badge."
+Verify Checkout Step One blocks submission when First Name is empty,Checkout > Information Validation,Negative,High,User has 1 item in cart and clicks Checkout on /cart.html,"1. Leave First Name, Last Name, and Zip/Postal Code blank on /checkout-step-one.html.
+2. Click Continue button.","User remains on /checkout-step-one.html and alert displays: Error: First Name is required."
+Verify end-to-end Checkout completion calculates total and clears cart,Checkout > End-to-End Purchase,Functional,Critical,User has Sauce Labs Backpack ($29.99) in cart and is on /checkout-step-one.html,"1. Enter Jane in First Name, Doe in Last Name, and 500081 in Zip/Postal Code.
+2. Click Continue to open /checkout-step-two.html and verify Item total, Tax, and Total.
+3. Click Finish button.
+4. Click Back Home button.","Overview displays Item total: $29.99, Tax: $2.40, and Total: $32.39; Finish navigates to /checkout-complete.html with heading Thank you for your order!; Back Home returns to /inventory.html with Cart, empty."
