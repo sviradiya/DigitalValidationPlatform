@@ -26,9 +26,10 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if not exist "%TARGET_DIR%\specs" mkdir "%TARGET_DIR%\specs"
+if not exist "%TARGET_DIR%\specs\baselines" mkdir "%TARGET_DIR%\specs\baselines"
 if not exist "%TARGET_DIR%\reports" mkdir "%TARGET_DIR%\reports"
-if not exist "%TARGET_DIR%\tests\ui\pages" mkdir "%TARGET_DIR%\tests\ui\pages"
+if not exist "%TARGET_DIR%\tests\web\pages" mkdir "%TARGET_DIR%\tests\web\pages"
+if not exist "%TARGET_DIR%\tests\mobile\pages" mkdir "%TARGET_DIR%\tests\mobile\pages"
 if not exist "%TARGET_DIR%\tests\api" mkdir "%TARGET_DIR%\tests\api"
 
 echo Created Validation Box project: %TARGET_DIR%

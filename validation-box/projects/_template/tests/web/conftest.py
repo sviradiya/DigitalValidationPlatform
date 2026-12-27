@@ -1,15 +1,23 @@
-"""Shared pytest-playwright fixtures for Validation Box UI sanity suites."""
+"""Shared pytest-playwright fixtures for Validation Box Web UI sanity suites."""
 
 import logging
 import os
 from pathlib import Path
 from typing import Any, Generator
+from dotenv import load_dotenv
 import pytest
-from playwright.sync_api import Page
+from playwright.sync_api import Browser, Page
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+WORKSPACE_ROOT = PROJECT_ROOT.parents[1]
 DEFAULT_STORAGE_STATE = PROJECT_ROOT / "reports" / "storage_state.json"
 LOGGER = logging.getLogger("validation_box.runner")
+
+# Precedence: Shell env vars > projects/<name>/.env > workspace .env
+if (PROJECT_ROOT / ".env").is_file():
+    load_dotenv(PROJECT_ROOT / ".env", override=False)
+if (WORKSPACE_ROOT / ".env").is_file():
+    load_dotenv(WORKSPACE_ROOT / ".env", override=False)
 
 
 @pytest.hookimpl(wrapper=True, trylast=True)
@@ -62,5 +70,22 @@ def browser_context_args(browser_context_args: dict) -> dict:
 @pytest.fixture
 def app_page(page: Page, base_url: str) -> Generator[Page, None, None]:
     """Provide base Playwright page fixture pre-configured with a clean timeout."""
-    page.set_default_timeout(10_000)
+    page.set_default_timeout(30_000)
+    page.set_default_navigation_timeout(30_000)
     yield page
+
+
+@pytest.fixture
+def anon_page(browser: Browser) -> Generator[Page, None, None]:
+    """Provide an isolated unauthenticated Page (ignores storage_state.json).
+
+    Use for login, invalid-credential, edge-case, and unauthorized-redirect tests.
+    """
+    context = browser.new_context(viewport={"width": 1280, "height": 800}, locale="en-US")
+    page = context.new_page()
+    page.set_default_timeout(30_000)
+    page.set_default_navigation_timeout(30_000)
+    try:
+        yield page
+    finally:
+        context.close()

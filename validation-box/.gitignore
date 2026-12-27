@@ -1,0 +1,16 @@
+# Secrets & Environment Files (NEVER commit)
+.env
+projects/*/.env
+projects/*/reports/storage_state.json
+
+# Generated Test Artifacts & Caches
+projects/*/reports/*.html
+projects/*/reports/*.log
+projects/*/reports/*_junit.xml
+projects/*/reports/*_live.png
+projects/*/reports/test-results/
+.playwright-mcp/
+__pycache__/
+*/__pycache__/
+.pytest_cache/
+*.pyc
